@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Scheduler{% endblock %}
+{% block content %}
+<div class="p-5 rounded-4 text-center text-white" style="background: url('{{ url_for('static', filename='bg.jpg') }}') center/cover no-repeat;">
+  <div class="bg-dark bg-opacity-50 p-4 rounded">
+    <h1 class="display-5 mb-3">Scheduler</h1>
+    <p class="lead mb-4">Manage events, teams, announcements and reminders on any device.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-lg btn-primary me-2">Get Started</a>
+    <a href="{{ url_for('login') }}" class="btn btn-lg btn-outline-light">Login</a>
+  </div>
+</div>
+{% endblock %}

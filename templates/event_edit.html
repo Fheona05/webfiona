@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edit Event — Scheduler{% endblock %}
+{% block content %}
+<h3>Edit Event</h3>
+<div class="card shadow">
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input name="title" class="form-control" value="{{ event.title }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Date & Time</label>
+        <input name="date" type="datetime-local" class="form-control" value="{{ event.date.strftime('%Y-%m-%dT%H:%M') }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control">{{ event.description }}</textarea>
+      </div>
+      <button class="btn btn-success">Save</button>
+      <a class="btn btn-secondary" href="{{ url_for('events_page') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

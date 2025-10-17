@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Scheduler{% endblock %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-lg-8">
+    <div class="card shadow">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Upcoming Events</h5>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('events_page') }}">Manage events</a>
+      </div>
+      <div class="card-body">
+        {% if events %}
+          <ul class="list-group list-group-flush">
+            {% for e in events %}
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-bold">{{ e.title }}</div>
+                  <div class="text-muted">{{ e.description }}</div>
+                </div>
+                <small class="text-muted">{{ e.date.strftime('%Y-%m-%d %H:%M') }}</small>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">No upcoming events.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow mb-3">
+      <div class="card-header">Announcements</div>
+      <div class="card-body">
+        {% for a in announcements %}
+          <div class="mb-3">
+            <strong>{{ a.title }}</strong>
+            <div class="text-muted small">{{ a.date.strftime('%Y-%m-%d') }}</div>
+            <div>{{ a.message }}</div>
+          </div>
+        {% else %}
+          <p class="text-muted">No announcements.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card shadow">
+      <div class="card-header">Notifications</div>
+      <div class="card-body">
+        {% for n in notifications %}
+          <div class="mb-2">{{ n.message }} <div class="text-muted small">{{ n.date.strftime('%Y-%m-%d') }}</div></div>
+        {% else %}
+          <p class="text-muted">No notifications.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

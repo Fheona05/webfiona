@@ -1,0 +1,21 @@
+body {
+  background-color: #f4f6f8;
+}
+
+.landing-page {
+  height: 90vh;
+  background: url('../static/bg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 50px;
+  border-radius: 15px;
+}
+
+.card {
+  border-radius: 10px;
+}

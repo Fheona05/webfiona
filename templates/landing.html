@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="landing-page text-center text-light">
+  <div class="overlay">
+    <h1 class="display-3 fw-bold">Welcome to Scheduler</h1>
+    <p class="lead">Manage your events, teams, and announcements with ease.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg mt-3">Go to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
